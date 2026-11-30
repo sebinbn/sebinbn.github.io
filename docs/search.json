@@ -77,18 +77,109 @@
     "text": "Find the maximum compounding can make\nAre you interested in calculating the amount of return that continuous compounding can make for interest rates of your choice ? Use the widget below to check for yourself\n\n\nOpen the calculator on its own."
   },
   {
-    "objectID": "apps/sampling-distributions/index.html",
-    "href": "apps/sampling-distributions/index.html",
-    "title": "Sampling Distribution Simulator",
-    "section": "",
-    "text": "Enable JavaScript to draw populations and run the simulator.\n  Population → Random Sample → Sampling Distribution of the Selected Statistic\n  \n    Population\n      NormalUniform\n      Right-skewedLeft-skewed\n      BimodalCustom / Draw Your Own\n    \n  \n  \n    1. Population Distribution\n    Individual observations are drawn independently from this population.\n    \n    \n      Draw your own distribution: click or drag across the plot to set its height. Touch drawing works too. Your shape is smoothed and normalized when you finish.\n      Clear drawing\n      \n    \n    Population distribution\n  \n  \n    Sample size (n)\n    Samples per batch101001000500010000\n    Animation speed1 sample / second2 samples / second5 samples / second\n  \n  \n    Draw one sample\n    Draw many samples\n    Start animation\n    Cancel batch\n    Reset results\n  \n  \n    Statistic\n      MeanMedian\n      Mode (histogram estimate)\n      Population variance (N denominator)\n      Sample variance (N−1 denominator)\n    \n    \n  \n  Choose a population and draw a sample to begin.\n  \n  ↓ Draw n individual observations\n  \n    2. Random Sample\n    Each dot is one observation; the orange diamond marks the selected statistic.\n    No sample drawn yet.\n    Latest random sample\n  \n  ↓ Add one statistic from this sample to the distribution below\n  \n    3. Sampling Distribution of the Selected Statistic\n    One entry represents one statistic from an entire sample, not one individual observation.\n    \n     Show normal approximation: center μ, spread σ/√n\n    Sampling distribution of the selected statistic\n    \n  \n  \n    What is a sampling distribution?\n    Draw N independent observations from a fixed population, calculate one statistic, and repeat. The histogram shows how that statistic varies between samples. More repetitions make the histogram clearer; changing N changes its sampling behavior.\n    Mean and median: the mean averages observations; the median is the middle observation after sorting (or the average of the middle two). The mean’s theoretical standard error is σ/√N. Its normal approximation is shown only when Mean is selected; other statistics need their own theory.\n    Mode: continuous observations rarely repeat exactly. We estimate the mode using fixed bins of width 2.5, with boundaries at multiples of 2.5, and report the midpoint of the most populated bin. A value on a boundary belongs to the bin starting there. Tied bins have equal chances of being selected. When every occupied bin contains just one observation, this random choice does not establish a unique sample mode.\n    Two variance estimators: both use deviations from the sample mean, x̄. Here N is the number of observations in each sample (the n control above). “Population variance” uses Σ(xᵢ−x̄)²/N; applied to a random sample, its expectation is (N−1)σ²/N, below the actual population variance σ². “Sample variance” uses Σ(xᵢ−x̄)²/(N−1) and is unbiased for σ² under independent sampling. It is undefined at N = 1. Variance has squared units.\n    Changing the statistic, population, or N clears results. Batch mode skips individual animations and keeps the page responsive. All calculations run in your browser; nothing is uploaded or saved."
-  },
-  {
     "objectID": "apps/graphing-arma-series/index.html",
     "href": "apps/graphing-arma-series/index.html",
     "title": "Graphing ARMA series",
     "section": "",
     "text": "Enable JavaScript to generate a series and display its time plot, ACF, and PACF.\n  \n    Explore a model\n    Identify the order\n  \n  \n    Choose coefficients\n    Enter up to three AR and three MA coefficients. Use 0 for unused lags. The highest nonzero lag in each row determines p or q; all zeros give white noise.\n    \n      AR: lagged observations\n        \n          φ₁ (lag 1)\n          φ₂ (lag 2)\n          φ₃ (lag 3)\n        \n      \n      MA: lagged errors\n        \n          θ₁ (lag 1)\n          θ₂ (lag 2)\n          θ₃ (lag 3)\n        \n      \n      Positive and negative numbers are allowed. Changes take effect only when you press Graph it. The intercept is fixed at zero.\n      Graph it\n      \n      \n      Coefficient edits have not been applied. Press Graph it to update the plots.\n      Use new white noise\n      Graph it reuses the same errors to isolate coefficient changes. Use new white noise redraws the currently graphed model with fresh errors; it does not apply pending edits.\n    \n  \n  \n    Identify the order\n    Examine the time plot, ACF, and PACF. Choose candidate orders p and q (0–3), or choose Cannot decide when the plots do not identify exact orders.\n    New exercise\n    \n      \n        AR order pChoose p0123\n        MA order qChoose q0123\n      \n       Cannot decide\n      \n        Check answer\n        Reveal model\n      \n    \n    \n    \n  \n  \n    Simulated series\n    \n    \n      \n    \n    200 observations · Gaussian errors with mean 0 and variance 4 · 2,000 preliminary observations discarded\n    \n      Time plot\n      Time plot\n    \n    \n      ACFSample autocorrelation function\n      PACFSample partial autocorrelation function\n    \n    ACF and PACF use the same 200 observations and show lags 1–15. Dashed correlation bounds are approximately ±0.139 (95% white-noise reference bounds). Individual crossings can occur by chance; they do not count model terms.\n    \n    \n      How to read the plots\n      Start with the time plot. Trends, changing variation, or other nonstationary behavior call for care before interpreting correlations.\n      \n\nPopulation patterns for stationary, invertible models without canceling AR and MA factors\n\n\nModel\nACF\nPACF\n\n\n\n\nWhite noise\nZero at positive lags\nZero at positive lags\n\n\nAR(p)\nTails off\nCuts off after lag p\n\n\nMA(q)\nCuts off after lag q\nTails off\n\n\nARMA(p,q), p,q &gt; 0\nGenerally tails off\nGenerally tails off\n\n\n\n\n      A cutoff means zero in the population, not exactly zero in a sample. Tailing off may be smooth or oscillating. Small coefficients can be hidden by sampling variation. Canceling AR and MA factors can make a model behave like one with lower orders. These plots suggest candidates; they do not prove an order.\n    \n  \n  All simulations and graphs run in your browser. Nothing is uploaded or saved. The app follows the direct-recursion simulation and sample-plot approach used in the ECON 4325 ARMA lecture examples."
+  },
+  {
+    "objectID": "apps/central-limit-theorem/index.html",
+    "href": "apps/central-limit-theorem/index.html",
+    "title": "Central Limit Theorem Simulator",
+    "section": "",
+    "text": "Enable JavaScript to draw populations and run the simulator.\n  Population → Random Sample → Distribution of Sample Means\n  \n    Population\n      NormalUniform\n      Right-skewedLeft-skewed\n      BimodalCustom / Draw Your Own\n    \n  \n  \n    1. Population Distribution\n    Individual observations are drawn independently from this population.\n    \n    \n      Draw your own distribution: click or drag across the plot to set its height. Touch drawing works too. Your shape is smoothed and normalized when you finish.\n      Clear drawing\n      \n    \n    Population distribution\n  \n  \n    Sample size (n)\n    Samples per batch101001000500010000\n    Animation speed1 sample / second2 samples / second5 samples / second\n  \n  \n    Draw one sample\n    Draw many samples\n    Start animation\n    Cancel batch\n    Reset results\n  \n  Choose a population and draw a sample to begin.\n  \n  ↓ Draw n individual observations\n  \n    2. Random Sample\n    Each dot is one observation; the orange diamond marks the sample mean, x̄.\n    No sample drawn yet.\n    Latest random sample\n  \n  ↓ Add one sample mean, x̄, to the distribution below\n  \n    3. Distribution of Sample Means\n    One entry represents one entire sample’s mean, not one individual observation.\n    \n     Show normal approximation: center μ, spread σ/√n\n    Sampling distribution of the sample mean\n    Dashed line: population mean μ · Purple curve: normal approximation\n  \n  \n    What changes as you sample?\n    Larger samples (n) make sample means less variable: their theoretical standard deviation, called the standard error, is σ/√n. The Central Limit Theorem says that for independent observations from the same population with finite variance, the distribution of sample means becomes approximately normal as n grows—even when the population is not normal. Strong skewness may require larger n; 30 is not a universal threshold.\n    More repetitions make the sampling histogram clearer. They do not change its theoretical spread or make a small sample size behave like a large one. The purple curve is an approximation to compare against, not a curve fitted to the simulated means.\n    Changing the population or n clears results so different experiments are not mixed. Batch mode skips individual animations. All calculations run in your browser; nothing is uploaded or saved."
+  },
+  {
+    "objectID": "teaching/fall-2026/econ-4325/index.html",
+    "href": "teaching/fall-2026/econ-4325/index.html",
+    "title": "ECON 4325 grade calculator",
+    "section": "",
+    "text": "Time Series Analysis and Forecasting · Fall 2026\nSyllabus · Back to Teaching\nUse this calculator to estimate your grade from entered scores. The syllabus and instructor determine your official grade. Scores stay in this browser tab and are cleared when you reload or reset the page.\n\n  Loading course grading policy…\n  Enable JavaScript to use this calculator.\n# Keep assignment totals below aligned with the course requirements.\n# Set policy_status = ready only after verifying the complete policy.\n# Percentages use a 0–100 scale. Lines beginning with # are comments.\n[course]\ncode = ECON 4325\nterm = Fall 2026\npolicy_status = ready\n\n# Weights must total 100. Zero disables a component.\n# Add categories using unique lowercase_keys. exams is the combined exam weight.\n[weights]\nhomework = 20\nquizzes = 10\nprojects = 15\nparticipation = 10\nexams = 45\n\n# Individual exam weights are percentages of the FINAL COURSE grade.\n# Their sum must equal exams above; do not use percentages within the Exam category.\n[exam_weights]\nexam1 = 22.5\nexam2 = 22.5\n\n# Total number of assignments in each category.\n# All assignments in each category are treated as equally weighted.\n# Active categories require positive whole-number totals when ready.\n[assignment_counts]\nhomework = 6\nquizzes = 6\n\n# Inclusive minimum scores, highest to lowest; include a minimum of 0.\n# Results are compared without rounding. Display uses two decimal places.\n[grade_cutoffs]\nA = 90\nA- = 87\nB+ = 84\nB = 80\nB- = 76\nC+ = 73\nC = 70\nC- = 66\nD+ = 61\nD = 56\nD- = 50\nF = 0\n\n# Special grading rules are not yet supported. Do not enable this policy\n# if it requires dropped scores, replacement exams, rounding, extra credit,\n# minimum-exam requirements, or other rules this calculator cannot represent."
+  },
+  {
+    "objectID": "teaching/index.html",
+    "href": "teaching/index.html",
+    "title": "Teaching",
+    "section": "",
+    "text": "Time Series Analysis and Forecasting — Fall 2026 · Syllabus · Grade calculator\nIntroduction to Economic Data Analysis — Fall 2026 · Syllabus · Grade calculator"
+  },
+  {
+    "objectID": "teaching/index.html#h.x0tykybu5ctv",
+    "href": "teaching/index.html#h.x0tykybu5ctv",
+    "title": "Teaching",
+    "section": "",
+    "text": "Time Series Analysis and Forecasting — Fall 2026 · Syllabus · Grade calculator\nIntroduction to Economic Data Analysis — Fall 2026 · Syllabus · Grade calculator"
+  },
+  {
+    "objectID": "teaching/index.html#h.rljwlwj9azy7",
+    "href": "teaching/index.html#h.rljwlwj9azy7",
+    "title": "Teaching",
+    "section": "Instructor at University of Houston",
+    "text": "Instructor at University of Houston\n\nPrinciples of Microeconomics (undergraduate) — Fall 2024\nLinear Algebra (PhD Math bootcamp) — Summer 2023, Summer 2024"
+  },
+  {
+    "objectID": "teaching/index.html#h.2uy7hcej4uns",
+    "href": "teaching/index.html#h.2uy7hcej4uns",
+    "title": "Teaching",
+    "section": "Assistant Professor at Symbiosis International University, India",
+    "text": "Assistant Professor at Symbiosis International University, India\n\nIntroductory Econometrics (undergraduate) — Fall 2016, Fall 2017 · Syllabus\nStatistics for Economics (undergraduate) — Spring 2017, Spring 2018 · Syllabus\nGrowth theory (undergraduate) — Fall 2020 as a Visiting lecturer · Syllabus"
+  },
+  {
+    "objectID": "teaching/index.html#h.uu24w1rh3chc",
+    "href": "teaching/index.html#h.uu24w1rh3chc",
+    "title": "Teaching",
+    "section": "Teaching Assistant at University of Houston",
+    "text": "Teaching Assistant at University of Houston\n\nEconometrics II (PhD core) — Fall 2023\nEconometrics I (PhD core) — Spring 2023\nQuantitative Economic Analysis (PhD core) — Fall 2022\nTime Series Analysis (undergraduate) — Fall 2021\nPrinciples of Macroeconomics (undergraduate) — Spring 2022\nManagerial Economics (undergraduate) — Fall 2025"
+  },
+  {
+    "objectID": "cv/index.html",
+    "href": "cv/index.html",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Download my CV (PDF)"
+  },
+  {
+    "objectID": "cv/index.html#video-biography",
+    "href": "cv/index.html#video-biography",
+    "title": "Curriculum Vitae",
+    "section": "Video biography",
+    "text": "Video biography\nWatch my video biography on YouTube."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Sebin Bapty Nidhiri",
+    "section": "",
+    "text": "Instructional Assistant Professor · University of Houston\n\nI am an empirical macroeconomist with expertise in time series econometrics, currently working as an Instructional Assistant Professor at University of Houston. I completed my PhD at the Department of Economics at University of Houston in May 2026.\nResearch interests: Macro-finance, Time Series Econometrics, Monetary Economics.\nsbnidhiri@uh.edu\n\nCurriculum vitae Job market paper Video bio"
+  },
+  {
+    "objectID": "research/index.html",
+    "href": "research/index.html",
+    "title": "Research",
+    "section": "",
+    "text": "Job Market Paper · Read the paper\nAbstract: This paper finds that inflow of foreign capital to local currency denominated government bonds in Mexico reduced long term yields, but also reduced monetary policy transmission to the short end of the government bond yield curve, showing that foreign capital is a double-edged sword for Mexico. Non-parametric kernel weighted estimation of a time varying VAR captures changing monetary policy transmission over time. The empirical result is explained with a model of financial markets with heterogeneous financial intermediaries, who source funds short-term and invest in long-term bonds. The heterogeneity is in the source of funds and can be thought of as global institutions who access funds at a global interest rate and domestic institutions accessing funds at the policy rate. Global institution’s demand for long term bonds is unresponsive to changes in the domestic policy rate, reducing the response of domestic yields to changes in the policy rate.\n\n\n\nRead the paper\nAbstract: The Reserve Bank of India (RBI) started a monetary policy in December 2019 called Special OMOs. The RBI has conducted 24 such Special OMO auctions between December 2019 and May 2021 with the objective of flattening the yield curve. This paper uses event studies and intervention analysis and finds that Special OMO announcements reduced the slope of the Indian government bond yield curve by 79.8 bps from December 2019 until May 2021. It is also found that this change in slope is driven by changes in the short end of the yield curve combined with no change at the long end. This is explained theoretically by combining Market Segmentation hypothesis and Euler equations. Further analysis of individual announcements show that only a few of the Special OMO announcements resulted in significant changes in the yields and yield curve slope.\n\n\n\nJoint with David Papell and Swati Singh · Read the paper on SSRN\nAbstract: The Federal Reserve Board started a strategy review at the beginning of 2025 and intends to complete by late summer of 2025. After its only previous review, the Federal Open Market Committee adopted a far-reaching Revised Statement on Longer-Run Goals and Monetary Policy Strategy in August 2020. We analyze and develop policy rules that are either in accord with the original 2012 statement or inspired by the revised 2020 statement and use the rules to evaluate monetary policy using the Federal Reserve Board/United States model. We evaluate policy rules categorized by traditional, shortfalls, Asymmetric Coefficient Inflation Targeting, and Asymmetric Target Inflation Targeting versions of non-inertial and inertial Taylor and balanced approach rules. Economic performance is better with balanced approach rules than with Taylor rules, worse with shortfalls rules than with traditional rules, better with inertial rules than with non-inertial rules, and better with the two asymmetric inflation targeting rules than with traditional rules."
+  },
+  {
+    "objectID": "research/index.html#h.rn5claad0ah9",
+    "href": "research/index.html#h.rn5claad0ah9",
+    "title": "Research",
+    "section": "",
+    "text": "Job Market Paper · Read the paper\nAbstract: This paper finds that inflow of foreign capital to local currency denominated government bonds in Mexico reduced long term yields, but also reduced monetary policy transmission to the short end of the government bond yield curve, showing that foreign capital is a double-edged sword for Mexico. Non-parametric kernel weighted estimation of a time varying VAR captures changing monetary policy transmission over time. The empirical result is explained with a model of financial markets with heterogeneous financial intermediaries, who source funds short-term and invest in long-term bonds. The heterogeneity is in the source of funds and can be thought of as global institutions who access funds at a global interest rate and domestic institutions accessing funds at the policy rate. Global institution’s demand for long term bonds is unresponsive to changes in the domestic policy rate, reducing the response of domestic yields to changes in the policy rate.\n\n\n\nRead the paper\nAbstract: The Reserve Bank of India (RBI) started a monetary policy in December 2019 called Special OMOs. The RBI has conducted 24 such Special OMO auctions between December 2019 and May 2021 with the objective of flattening the yield curve. This paper uses event studies and intervention analysis and finds that Special OMO announcements reduced the slope of the Indian government bond yield curve by 79.8 bps from December 2019 until May 2021. It is also found that this change in slope is driven by changes in the short end of the yield curve combined with no change at the long end. This is explained theoretically by combining Market Segmentation hypothesis and Euler equations. Further analysis of individual announcements show that only a few of the Special OMO announcements resulted in significant changes in the yields and yield curve slope.\n\n\n\nJoint with David Papell and Swati Singh · Read the paper on SSRN\nAbstract: The Federal Reserve Board started a strategy review at the beginning of 2025 and intends to complete by late summer of 2025. After its only previous review, the Federal Open Market Committee adopted a far-reaching Revised Statement on Longer-Run Goals and Monetary Policy Strategy in August 2020. We analyze and develop policy rules that are either in accord with the original 2012 statement or inspired by the revised 2020 statement and use the rules to evaluate monetary policy using the Federal Reserve Board/United States model. We evaluate policy rules categorized by traditional, shortfalls, Asymmetric Coefficient Inflation Targeting, and Asymmetric Target Inflation Targeting versions of non-inertial and inertial Taylor and balanced approach rules. Economic performance is better with balanced approach rules than with Taylor rules, worse with shortfalls rules than with traditional rules, better with inertial rules than with non-inertial rules, and better with the two asymmetric inflation targeting rules than with traditional rules."
+  },
+  {
+    "objectID": "research/index.html#h.z9ez6axa8bc",
+    "href": "research/index.html#h.z9ez6axa8bc",
+    "title": "Research",
+    "section": "Other Research",
+    "text": "Other Research\n\nWork In Progress\n\nThe Taylor Curve, the Taylor Rule, and the Inflation-Output Variability Tradeoff (joint with David Papell and Swati Singh)\n\n\n\nPermanent Working Paper\n\nMoving South: Comparative Analysis of the Patterns of Migration into South Indian States (slides)\n\n\n\nPublications\n\nNayak, S., & Nidhiri, S. B. (2019). From Rivalry to Antipathy Amid Sports Enthusiasts in Individual Sports: A Case of the Seles-Graf Rivalry. In Understanding Rivalry and Its Influence on Sports Fans (pp. 114–134). IGI Global.\nNidhiri, S. B., & Saxena, S. (2019). Social Media Analytics for Maintaining Financial Stability. In Maintaining Financial Stability in Times of Risk and Uncertainty (pp. 219–242). IGI Global.\nGoswami, P., Liongs, B. & Nidhiri, S.B. (2016). Report on Citizen Monitoring of PMGSY Roads. Public Affairs Centre."
+  },
+  {
+    "objectID": "teaching/fall-2026/econ-3320/index.html",
+    "href": "teaching/fall-2026/econ-3320/index.html",
+    "title": "ECON 3320 grade calculator",
+    "section": "",
+    "text": "Introduction to Economic Data Analysis · Fall 2026\nSyllabus · Back to Teaching\nUse this calculator to estimate your grade from entered scores. The syllabus and instructor determine your official grade. Scores stay in this browser tab and are cleared when you reload or reset the page.\n\n  Loading course grading policy…\n  Enable JavaScript to use this calculator.\n# Keep assignment totals below aligned with the course requirements.\n# Set policy_status = ready only after verifying the complete policy.\n# Percentages use a 0–100 scale. Lines beginning with # are comments.\n[course]\ncode = ECON 3320\nterm = Fall 2026\npolicy_status = ready\n\n# Weights must total 100. Zero disables a component.\n# Add categories using unique lowercase_keys. exams is the combined exam weight.\n[weights]\nhomework = 15\nquizzes = 15\nprojects = 0\nparticipation = 10\nexams = 60\n\n# Individual exam weights are percentages of the FINAL COURSE grade.\n# Their sum must equal exams above; do not use percentages within the Exam category.\n[exam_weights]\nexam1 = 30\nexam2 = 30\n\n# Total number of assignments in each category.\n# All assignments in each category are treated as equally weighted.\n# Active categories require positive whole-number totals when ready.\n[assignment_counts]\nhomework = 8\nquizzes = 9\n\n# Inclusive minimum scores, highest to lowest; include a minimum of 0.\n# Results are compared without rounding. Display uses two decimal places.\n[grade_cutoffs]\nA = 92\nA- = 90\nB+ = 85\nB = 80\nB- = 76\nC+ = 71\nC = 67\nC- = 64\nD+ = 61\nD = 58\nD- = 55\nF = 0\n\n# Special grading rules are not yet supported. Do not enable this policy\n# if it requires dropped scores, replacement exams, rounding, extra credit,\n# minimum-exam requirements, or other rules this calculator cannot represent."
   },
   {
     "objectID": "apps/index.html",
@@ -133,102 +224,11 @@
     "text": "Continuous compound interest calculator\nCalculate the final value of an initial investment with continuous compounding.\nRead the article and use the calculator · Open the calculator"
   },
   {
-    "objectID": "teaching/fall-2026/econ-3320/index.html",
-    "href": "teaching/fall-2026/econ-3320/index.html",
-    "title": "ECON 3320 grade calculator",
+    "objectID": "apps/sampling-distributions/index.html",
+    "href": "apps/sampling-distributions/index.html",
+    "title": "Sampling Distribution Simulator",
     "section": "",
-    "text": "Introduction to Economic Data Analysis · Fall 2026\nSyllabus · Back to Teaching\nUse this calculator to explore tentative grades and plan remaining work. The syllabus and instructor determine your official grade. Scores stay in this browser tab and are cleared when you reload or reset the page.\n\n  Loading course grading policy…\n  Enable JavaScript to use this calculator."
-  },
-  {
-    "objectID": "research/index.html",
-    "href": "research/index.html",
-    "title": "Research",
-    "section": "",
-    "text": "Job Market Paper · Read the paper\nAbstract: This paper finds that inflow of foreign capital to local currency denominated government bonds in Mexico reduced long term yields, but also reduced monetary policy transmission to the short end of the government bond yield curve, showing that foreign capital is a double-edged sword for Mexico. Non-parametric kernel weighted estimation of a time varying VAR captures changing monetary policy transmission over time. The empirical result is explained with a model of financial markets with heterogeneous financial intermediaries, who source funds short-term and invest in long-term bonds. The heterogeneity is in the source of funds and can be thought of as global institutions who access funds at a global interest rate and domestic institutions accessing funds at the policy rate. Global institution’s demand for long term bonds is unresponsive to changes in the domestic policy rate, reducing the response of domestic yields to changes in the policy rate.\n\n\n\nRead the paper\nAbstract: The Reserve Bank of India (RBI) started a monetary policy in December 2019 called Special OMOs. The RBI has conducted 24 such Special OMO auctions between December 2019 and May 2021 with the objective of flattening the yield curve. This paper uses event studies and intervention analysis and finds that Special OMO announcements reduced the slope of the Indian government bond yield curve by 79.8 bps from December 2019 until May 2021. It is also found that this change in slope is driven by changes in the short end of the yield curve combined with no change at the long end. This is explained theoretically by combining Market Segmentation hypothesis and Euler equations. Further analysis of individual announcements show that only a few of the Special OMO announcements resulted in significant changes in the yields and yield curve slope.\n\n\n\nJoint with David Papell and Swati Singh · Read the paper on SSRN\nAbstract: The Federal Reserve Board started a strategy review at the beginning of 2025 and intends to complete by late summer of 2025. After its only previous review, the Federal Open Market Committee adopted a far-reaching Revised Statement on Longer-Run Goals and Monetary Policy Strategy in August 2020. We analyze and develop policy rules that are either in accord with the original 2012 statement or inspired by the revised 2020 statement and use the rules to evaluate monetary policy using the Federal Reserve Board/United States model. We evaluate policy rules categorized by traditional, shortfalls, Asymmetric Coefficient Inflation Targeting, and Asymmetric Target Inflation Targeting versions of non-inertial and inertial Taylor and balanced approach rules. Economic performance is better with balanced approach rules than with Taylor rules, worse with shortfalls rules than with traditional rules, better with inertial rules than with non-inertial rules, and better with the two asymmetric inflation targeting rules than with traditional rules."
-  },
-  {
-    "objectID": "research/index.html#h.rn5claad0ah9",
-    "href": "research/index.html#h.rn5claad0ah9",
-    "title": "Research",
-    "section": "",
-    "text": "Job Market Paper · Read the paper\nAbstract: This paper finds that inflow of foreign capital to local currency denominated government bonds in Mexico reduced long term yields, but also reduced monetary policy transmission to the short end of the government bond yield curve, showing that foreign capital is a double-edged sword for Mexico. Non-parametric kernel weighted estimation of a time varying VAR captures changing monetary policy transmission over time. The empirical result is explained with a model of financial markets with heterogeneous financial intermediaries, who source funds short-term and invest in long-term bonds. The heterogeneity is in the source of funds and can be thought of as global institutions who access funds at a global interest rate and domestic institutions accessing funds at the policy rate. Global institution’s demand for long term bonds is unresponsive to changes in the domestic policy rate, reducing the response of domestic yields to changes in the policy rate.\n\n\n\nRead the paper\nAbstract: The Reserve Bank of India (RBI) started a monetary policy in December 2019 called Special OMOs. The RBI has conducted 24 such Special OMO auctions between December 2019 and May 2021 with the objective of flattening the yield curve. This paper uses event studies and intervention analysis and finds that Special OMO announcements reduced the slope of the Indian government bond yield curve by 79.8 bps from December 2019 until May 2021. It is also found that this change in slope is driven by changes in the short end of the yield curve combined with no change at the long end. This is explained theoretically by combining Market Segmentation hypothesis and Euler equations. Further analysis of individual announcements show that only a few of the Special OMO announcements resulted in significant changes in the yields and yield curve slope.\n\n\n\nJoint with David Papell and Swati Singh · Read the paper on SSRN\nAbstract: The Federal Reserve Board started a strategy review at the beginning of 2025 and intends to complete by late summer of 2025. After its only previous review, the Federal Open Market Committee adopted a far-reaching Revised Statement on Longer-Run Goals and Monetary Policy Strategy in August 2020. We analyze and develop policy rules that are either in accord with the original 2012 statement or inspired by the revised 2020 statement and use the rules to evaluate monetary policy using the Federal Reserve Board/United States model. We evaluate policy rules categorized by traditional, shortfalls, Asymmetric Coefficient Inflation Targeting, and Asymmetric Target Inflation Targeting versions of non-inertial and inertial Taylor and balanced approach rules. Economic performance is better with balanced approach rules than with Taylor rules, worse with shortfalls rules than with traditional rules, better with inertial rules than with non-inertial rules, and better with the two asymmetric inflation targeting rules than with traditional rules."
-  },
-  {
-    "objectID": "research/index.html#h.z9ez6axa8bc",
-    "href": "research/index.html#h.z9ez6axa8bc",
-    "title": "Research",
-    "section": "Other Research",
-    "text": "Other Research\n\nWork In Progress\n\nThe Taylor Curve, the Taylor Rule, and the Inflation-Output Variability Tradeoff (joint with David Papell and Swati Singh)\n\n\n\nPermanent Working Paper\n\nMoving South: Comparative Analysis of the Patterns of Migration into South Indian States (slides)\n\n\n\nPublications\n\nNayak, S., & Nidhiri, S. B. (2019). From Rivalry to Antipathy Amid Sports Enthusiasts in Individual Sports: A Case of the Seles-Graf Rivalry. In Understanding Rivalry and Its Influence on Sports Fans (pp. 114–134). IGI Global.\nNidhiri, S. B., & Saxena, S. (2019). Social Media Analytics for Maintaining Financial Stability. In Maintaining Financial Stability in Times of Risk and Uncertainty (pp. 219–242). IGI Global.\nGoswami, P., Liongs, B. & Nidhiri, S.B. (2016). Report on Citizen Monitoring of PMGSY Roads. Public Affairs Centre."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Sebin Bapty Nidhiri",
-    "section": "",
-    "text": "Instructional Assistant Professor · University of Houston\n\nI am an empirical macroeconomist with expertise in time series econometrics, currently working as an Instructional Assistant Professor at University of Houston. I completed my PhD at the Department of Economics at University of Houston in May 2026.\nResearch interests: Macro-finance, Time Series Econometrics, Monetary Economics.\nsbnidhiri@uh.edu\n\nCurriculum vitae Job market paper Video bio"
-  },
-  {
-    "objectID": "cv/index.html",
-    "href": "cv/index.html",
-    "title": "Curriculum Vitae",
-    "section": "",
-    "text": "Download my CV (PDF)"
-  },
-  {
-    "objectID": "cv/index.html#video-biography",
-    "href": "cv/index.html#video-biography",
-    "title": "Curriculum Vitae",
-    "section": "Video biography",
-    "text": "Video biography\nWatch my video biography on YouTube."
-  },
-  {
-    "objectID": "teaching/index.html",
-    "href": "teaching/index.html",
-    "title": "Teaching",
-    "section": "",
-    "text": "Time Series Analysis and Forecasting — Fall 2026 · Syllabus · Grade calculator\nIntroduction to Economic Data Analysis — Fall 2026 · Syllabus · Grade calculator"
-  },
-  {
-    "objectID": "teaching/index.html#h.x0tykybu5ctv",
-    "href": "teaching/index.html#h.x0tykybu5ctv",
-    "title": "Teaching",
-    "section": "",
-    "text": "Time Series Analysis and Forecasting — Fall 2026 · Syllabus · Grade calculator\nIntroduction to Economic Data Analysis — Fall 2026 · Syllabus · Grade calculator"
-  },
-  {
-    "objectID": "teaching/index.html#h.rljwlwj9azy7",
-    "href": "teaching/index.html#h.rljwlwj9azy7",
-    "title": "Teaching",
-    "section": "Instructor at University of Houston",
-    "text": "Instructor at University of Houston\n\nPrinciples of Microeconomics (undergraduate) — Fall 2024\nLinear Algebra (PhD Math bootcamp) — Summer 2023, Summer 2024"
-  },
-  {
-    "objectID": "teaching/index.html#h.2uy7hcej4uns",
-    "href": "teaching/index.html#h.2uy7hcej4uns",
-    "title": "Teaching",
-    "section": "Assistant Professor at Symbiosis International University, India",
-    "text": "Assistant Professor at Symbiosis International University, India\n\nIntroductory Econometrics (undergraduate) — Fall 2016, Fall 2017 · Syllabus\nStatistics for Economics (undergraduate) — Spring 2017, Spring 2018 · Syllabus\nGrowth theory (undergraduate) — Fall 2020 as a Visiting lecturer · Syllabus"
-  },
-  {
-    "objectID": "teaching/index.html#h.uu24w1rh3chc",
-    "href": "teaching/index.html#h.uu24w1rh3chc",
-    "title": "Teaching",
-    "section": "Teaching Assistant at University of Houston",
-    "text": "Teaching Assistant at University of Houston\n\nEconometrics II (PhD core) — Fall 2023\nEconometrics I (PhD core) — Spring 2023\nQuantitative Economic Analysis (PhD core) — Fall 2022\nTime Series Analysis (undergraduate) — Fall 2021\nPrinciples of Macroeconomics (undergraduate) — Spring 2022\nManagerial Economics (undergraduate) — Fall 2025"
-  },
-  {
-    "objectID": "teaching/fall-2026/econ-4325/index.html",
-    "href": "teaching/fall-2026/econ-4325/index.html",
-    "title": "ECON 4325 grade calculator",
-    "section": "",
-    "text": "Time Series Analysis and Forecasting · Fall 2026\nSyllabus · Back to Teaching\nUse this calculator to explore tentative grades and plan remaining work. The syllabus and instructor determine your official grade. Scores stay in this browser tab and are cleared when you reload or reset the page.\n\n  Loading course grading policy…\n  Enable JavaScript to use this calculator."
-  },
-  {
-    "objectID": "apps/central-limit-theorem/index.html",
-    "href": "apps/central-limit-theorem/index.html",
-    "title": "Central Limit Theorem Simulator",
-    "section": "",
-    "text": "Enable JavaScript to draw populations and run the simulator.\n  Population → Random Sample → Distribution of Sample Means\n  \n    Population\n      NormalUniform\n      Right-skewedLeft-skewed\n      BimodalCustom / Draw Your Own\n    \n  \n  \n    1. Population Distribution\n    Individual observations are drawn independently from this population.\n    \n    \n      Draw your own distribution: click or drag across the plot to set its height. Touch drawing works too. Your shape is smoothed and normalized when you finish.\n      Clear drawing\n      \n    \n    Population distribution\n  \n  \n    Sample size (n)\n    Samples per batch101001000500010000\n    Animation speed1 sample / second2 samples / second5 samples / second\n  \n  \n    Draw one sample\n    Draw many samples\n    Start animation\n    Cancel batch\n    Reset results\n  \n  Choose a population and draw a sample to begin.\n  \n  ↓ Draw n individual observations\n  \n    2. Random Sample\n    Each dot is one observation; the orange diamond marks the sample mean, x̄.\n    No sample drawn yet.\n    Latest random sample\n  \n  ↓ Add one sample mean, x̄, to the distribution below\n  \n    3. Distribution of Sample Means\n    One entry represents one entire sample’s mean, not one individual observation.\n    \n     Show normal approximation: center μ, spread σ/√n\n    Sampling distribution of the sample mean\n    Dashed line: population mean μ · Purple curve: normal approximation\n  \n  \n    What changes as you sample?\n    Larger samples (n) make sample means less variable: their theoretical standard deviation, called the standard error, is σ/√n. The Central Limit Theorem says that for independent observations from the same population with finite variance, the distribution of sample means becomes approximately normal as n grows—even when the population is not normal. Strong skewness may require larger n; 30 is not a universal threshold.\n    More repetitions make the sampling histogram clearer. They do not change its theoretical spread or make a small sample size behave like a large one. The purple curve is an approximation to compare against, not a curve fitted to the simulated means.\n    Changing the population or n clears results so different experiments are not mixed. Batch mode skips individual animations. All calculations run in your browser; nothing is uploaded or saved."
+    "text": "Enable JavaScript to draw populations and run the simulator.\n  Population → Random Sample → Sampling Distribution of the Selected Statistic\n  \n    Population\n      NormalUniform\n      Right-skewedLeft-skewed\n      BimodalCustom / Draw Your Own\n    \n  \n  \n    1. Population Distribution\n    Individual observations are drawn independently from this population.\n    \n    \n      Draw your own distribution: click or drag across the plot to set its height. Touch drawing works too. Your shape is smoothed and normalized when you finish.\n      Clear drawing\n      \n    \n    Population distribution\n  \n  \n    Sample size (n)\n    Samples per batch101001000500010000\n    Animation speed1 sample / second2 samples / second5 samples / second\n  \n  \n    Draw one sample\n    Draw many samples\n    Start animation\n    Cancel batch\n    Reset results\n  \n  \n    Statistic\n      MeanMedian\n      Mode (histogram estimate)\n      Population variance (N denominator)\n      Sample variance (N−1 denominator)\n    \n    \n  \n  Choose a population and draw a sample to begin.\n  \n  ↓ Draw n individual observations\n  \n    2. Random Sample\n    Each dot is one observation; the orange diamond marks the selected statistic.\n    No sample drawn yet.\n    Latest random sample\n  \n  ↓ Add one statistic from this sample to the distribution below\n  \n    3. Sampling Distribution of the Selected Statistic\n    One entry represents one statistic from an entire sample, not one individual observation.\n    \n     Show normal approximation: center μ, spread σ/√n\n    Sampling distribution of the selected statistic\n    \n  \n  \n    What is a sampling distribution?\n    Draw N independent observations from a fixed population, calculate one statistic, and repeat. The histogram shows how that statistic varies between samples. More repetitions make the histogram clearer; changing N changes its sampling behavior.\n    Mean and median: the mean averages observations; the median is the middle observation after sorting (or the average of the middle two). The mean’s theoretical standard error is σ/√N. Its normal approximation is shown only when Mean is selected; other statistics need their own theory.\n    Mode: continuous observations rarely repeat exactly. We estimate the mode using fixed bins of width 2.5, with boundaries at multiples of 2.5, and report the midpoint of the most populated bin. A value on a boundary belongs to the bin starting there. Tied bins have equal chances of being selected. When every occupied bin contains just one observation, this random choice does not establish a unique sample mode.\n    Two variance estimators: both use deviations from the sample mean, x̄. Here N is the number of observations in each sample (the n control above). “Population variance” uses Σ(xᵢ−x̄)²/N; applied to a random sample, its expectation is (N−1)σ²/N, below the actual population variance σ². “Sample variance” uses Σ(xᵢ−x̄)²/(N−1) and is unbiased for σ² under independent sampling. It is undefined at N = 1. Variance has squared units.\n    Changing the statistic, population, or N clears results. Batch mode skips individual animations and keeps the page responsive. All calculations run in your browser; nothing is uploaded or saved."
   },
   {
     "objectID": "blog/index.html",

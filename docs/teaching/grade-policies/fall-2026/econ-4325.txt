@@ -26,17 +26,17 @@ exam2 = 22.5
 # Active categories require positive whole-number totals when ready.
 [assignment_counts]
 homework = 6
-quizzes = 10
+quizzes = 6
 
 # Inclusive minimum scores, highest to lowest; include a minimum of 0.
 # Results are compared without rounding. Display uses two decimal places.
 [grade_cutoffs]
-A = 94
-A- = 90
-B+ = 88
-B = 85
-B- = 80
-C+ = 75
+A = 90
+A- = 87
+B+ = 84
+B = 80
+B- = 76
+C+ = 73
 C = 70
 C- = 66
 D+ = 61

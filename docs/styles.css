@@ -45,8 +45,6 @@ main.content { padding-top: 2rem; padding-bottom: 3rem; }
 .grade-fields input, .grade-exam-fields input[type="number"], .grade-calculator select { width: 100%; min-height: 44px; border: 1px solid #7b8b95; border-radius: 3px; padding: .4rem; background: white; color: var(--ink); }
 .grade-calculator input:focus-visible, .grade-calculator select:focus-visible { outline: 3px solid #a34e0d; outline-offset: 3px; }
 .grade-fields input:disabled { background: #edf0f2; }
-.grade-fix { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; min-height: 44px; }
-.grade-fix input { width: 20px; height: 20px; flex-shrink: 0; }
 .grade-result { background: #f3f7f8; padding: 1rem 1.25rem; margin-block: 1rem; border-radius: 4px; }
 .grade-result h3 { margin-top: 0; }
 .grade-result select { max-width: 24rem; display: block; margin-block: .5rem 1rem; }

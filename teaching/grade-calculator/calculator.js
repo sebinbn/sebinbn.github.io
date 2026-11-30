@@ -78,39 +78,17 @@
   function letter(score, policy) {
     return policy.cutoffs.find(item => score >= item.minimum).label;
   }
-  function calculate(rows, target) {
-    let earned = 0, completed = 0, projected = 0, projectionComplete = true;
-    let fixedPoints = 0, adjustable = 0, remaining = 0;
+  function calculate(rows) {
+    let earned = 0, completed = 0;
     for (const row of rows) {
-      for (const value of [row.weight, row.completion, row.average, row.future]) {
-        if (value !== null && (!Number.isFinite(value) || value < 0 || value > 100)) throw new Error('Enter percentages from 0 to 100.');
-      }
-      if (row.completion === null) throw new Error('Enter a completion percentage for every category.');
-      if (row.completion > 0 && row.average === null) throw new Error('Enter a current average for each category with completed work.');
+      if (row.completion === null || !Number.isFinite(row.completion) || row.completion < 0 || row.completion > 100) throw new Error('Enter valid completion percentages.');
+      if (row.average !== null && (!Number.isFinite(row.average) || row.average < 0 || row.average > 100)) throw new Error('Enter scores from 0 to 100.');
+      if (row.completion > 0 && row.average === null) return { current: null, completed: null };
       const done = row.weight * row.completion / 100;
-      const left = row.weight - done;
-      const points = done * (row.average ?? 0) / 100;
       completed += done;
-      earned += points;
-      remaining += left;
-      if (left > EPS && row.future === null) projectionComplete = false;
-      projected += points + left * (row.future ?? 0) / 100;
-      if (left > EPS && row.fixed) {
-        if (row.future === null) throw new Error('Enter a future score for each assumption fixed in the target planner.');
-        fixedPoints += left * row.future / 100;
-      } else adjustable += left;
+      earned += done * (row.average ?? 0);
     }
-    const needed = target - earned - fixedPoints;
-    let targetState, required = null;
-    if (earned >= target - EPS) targetState = 'secured';
-    else if (needed <= EPS) targetState = 'met-with-fixed';
-    else if (adjustable <= EPS) targetState = 'no-adjustable';
-    else {
-      required = needed / adjustable * 100;
-      targetState = required > 100 + EPS ? 'impossible' : 'required';
-    }
-    return { earned, completed, remaining, current: completed > EPS ? earned / completed * 100 : null,
-      projected: projectionComplete ? projected : null, adjustable, required, targetState };
+    return { current: completed > 0 ? earned / completed : null, completed };
   }
   const labelFor = key => ({ exam1: 'Exam 1', exam2: 'Exam 2', exams: 'Exam', participation: 'Class participation' }[key] ||
     key.replace(/_/g, ' ').replace(/^./, ch => ch.toUpperCase()));
@@ -124,13 +102,14 @@
     }
     return completed / total * 100;
   }
-  function examRow(weight, score, graded, fixed) {
-    if (graded && score === null) throw new Error('Enter a score for each exam marked Already graded.');
-    return { weight, completion: graded ? 100 : 0, average: graded ? score : null,
-      future: graded ? null : score, fixed: !graded && fixed };
+  const EXAM_MAX = 75;
+  function examPercentage(marks) {
+    if (marks === null) return null;
+    if (!Number.isFinite(marks) || marks < 0 || marks > EXAM_MAX) throw new Error('Enter exam marks from 0 to 75.');
+    return marks / EXAM_MAX * 100;
   }
   // Expose pure functions for lightweight checks without a test framework.
-  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examRow };
+  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examPercentage };
   if (typeof document === 'undefined') return api;
 
   function node(tag, text, parent, className) {
@@ -156,13 +135,13 @@
       });
     });
   }
-  async function mount(root) {
+  function mount(root) {
     const status = root.querySelector('.policy-status');
     let policy;
     try {
-      const response = await fetch(root.dataset.policy, { cache: 'no-store' });
-      if (!response.ok) throw new Error('The course policy file could not be loaded.');
-      policy = parsePolicy(await response.text());
+      const embedded = root.querySelector('.grade-policy');
+      if (!embedded) throw new Error('The embedded course policy is missing.');
+      policy = parsePolicy(embedded.textContent);
       if (policy.course.code !== root.dataset.course || policy.course.term !== root.dataset.term) {
         throw new Error('The policy does not match this course and term.');
       }
@@ -181,13 +160,12 @@
     const tables = node('div', null, root, 'grade-policy-tables');
     policyTable(tables, 'Course component weights', ['Component', 'Weight'], visibleWeights(policy).map(item => [componentLabel(item.key, policy), item.weight + '%']));
     policyTable(tables, 'Letter-grade minimums', ['Letter grade', 'Minimum score'], policy.cutoffs.map(item => [item.label, item.minimum + '%']));
-    node('p', 'Enter all scores as percentages (0–100). Letter grades use unrounded scores; displayed percentages use two decimal places. This calculator uses weighted averages only, without dropped scores, extra credit, or exam replacement rules.', root);
+    node('p', 'Enter exam marks out of 75 and other category averages as percentages (0–100). Letter grades use unrounded scores; displayed percentages use two decimal places. This calculator uses weighted averages only, without dropped scores, extra credit, or exam replacement rules.', root);
     const form = node('form', null, root);
     form.addEventListener('submit', event => event.preventDefault());
-    node('h2', 'Scores and future assumptions', form);
-    node('p', 'For homework and quizzes, enter your average on graded assignments and the number completed. Completion is calculated from the course total. For other categories, enter the percentage of their grading weight completed.', form);
-    node('p', 'This estimate treats homework and quizzes as equally weighted within each category. Small differences in homework weights may affect your official grade.', form, 'grade-assumption');
-    node('p', 'Each exam score is a future assumption unless Already graded is checked. Leave an unknown exam blank; a graded zero is a recorded zero. For the target planner, check Fix for target only for future scores you want to hold constant; the remaining work is solved together as one required average.', form);
+    node('h2', 'Enter your grades', form);
+    node('p', 'Enter category averages as percentages and exam marks out of 75. Completion defaults to 100% and can be adjusted. Unfinished work is excluded from the current grade; blank scores are missing, while zero is a valid score.', form);
+    node('p', 'Homework and quizzes are treated as equally weighted within each category. Small differences in homework weights may affect your official grade.', form, 'grade-assumption');
     const controls = [];
     function input(parent, caption, id, value = '') {
       const label = node('label', caption, parent);
@@ -197,13 +175,6 @@
       element.defaultValue = value;
       return element;
     }
-    function checkbox(parent, caption) {
-      const label = node('label', null, parent, 'grade-fix');
-      const element = node('input', null, label);
-      element.type = 'checkbox';
-      label.append(document.createTextNode(' ' + caption));
-      return element;
-    }
     for (const item of visibleWeights(policy)) {
       const fieldset = node('fieldset', null, form, 'grade-component');
       node('legend', componentLabel(item.key, policy) + ' · ' + item.weight + '% of course', fieldset);
@@ -211,10 +182,9 @@
         const grid = node('div', null, fieldset, 'grade-exam-fields');
         for (const exam of policy.exams.filter(exam => exam.weight > 0)) {
           const group = node('div', null, grid);
-          const score = input(group, labelFor(exam.key) + ' (%) · ' + exam.weight + '% of course', exam.key + '-score');
-          const graded = checkbox(group, 'Already graded: ' + labelFor(exam.key));
-          const fixed = checkbox(group, 'Fix for target: ' + labelFor(exam.key));
-          controls.push({ ...exam, score, graded, fixed, exam: true });
+          const score = input(group, labelFor(exam.key) + ' (out of 75) · ' + exam.weight + '% of course', exam.key + '-score');
+          score.max = String(EXAM_MAX);
+          controls.push({ ...exam, average: score, completion: null, exam: true });
         }
         continue;
       }
@@ -222,7 +192,7 @@
       const average = input(node('div', null, grid), 'Current average (%)', item.key + '-average');
       const counted = ['homework', 'quizzes'].includes(item.key);
       const progressGroup = node('div', null, grid);
-      const completion = input(progressGroup, counted ? 'Number of ' + item.key + ' completed' : 'Category completed (%)', item.key + '-completion', '0');
+      const completion = input(progressGroup, counted ? 'Number of ' + item.key + ' completed' : 'Category completed (%)', item.key + '-completion', counted ? String(policy.counts[item.key]) : '100');
       let progress = null;
       if (counted) {
         Object.assign(completion, { max: String(policy.counts[item.key]), step: '1', inputMode: 'numeric' });
@@ -230,24 +200,12 @@
         progress.id = item.key + '-progress';
         completion.setAttribute('aria-describedby', progress.id);
       }
-      const future = input(node('div', null, grid), 'Assumed average on remaining work (%)', item.key + '-future');
-      const fixed = checkbox(fieldset, 'Fix for target: ' + labelFor(item.key));
-      controls.push({ ...item, average, completion, future, fixed, counted, progress, exam: false });
+      controls.push({ ...item, average, completion, counted, progress, exam: false });
     }
     node('h2', 'Your results', form);
     const gradePanel = node('section', null, form, 'grade-result');
     node('h3', 'Grade estimate', gradePanel);
-    const current = node('p', null, gradePanel), projection = node('p', null, gradePanel);
-    const targetPanel = node('section', null, form, 'grade-result');
-    node('h3', 'Target-grade planner', targetPanel);
-    node('label', 'Desired letter grade', targetPanel).htmlFor = 'target-grade';
-    const select = node('select', null, targetPanel);
-    select.id = 'target-grade';
-    policy.cutoffs.forEach(item => {
-      const option = node('option', item.label + ' (at least ' + item.minimum + '%)', select);
-      option.value = item.minimum;
-    });
-    const targetResult = node('p', null, targetPanel);
+    const current = node('p', null, gradePanel);
     const error = node('p', null, form, 'grade-error');
     error.setAttribute('role', 'alert');
     // A short announcement avoids reading the entire form on every keystroke.
@@ -261,10 +219,7 @@
       try {
         const read = el => el.value === '' ? null : Number(el.value);
         const rows = controls.map(item => {
-          if (item.exam) {
-            item.fixed.disabled = item.graded.checked;
-            return examRow(item.weight, read(item.score), item.graded.checked, item.fixed.checked);
-          }
+          if (item.exam) return { weight: item.weight, average: examPercentage(read(item.average)), completion: 100 };
           const average = read(item.average);
           let completion = read(item.completion);
           if (item.counted) {
@@ -272,35 +227,19 @@
             completion = countCompletion(completion, policy.counts[item.key]);
             item.progress.textContent = 'Completion: ' + fmt(completion);
           }
-          const left = completion !== null && completion < 100;
-          item.future.disabled = !left;
-          item.fixed.disabled = !left;
-          return { weight: item.weight, average, completion, future: left ? read(item.future) : null, fixed: left && item.fixed.checked };
+          return { weight: item.weight, average, completion };
         });
-        if (controls.some(item => [item.score, item.average, item.completion, item.future].some(el => el && !el.disabled && !el.validity.valid))) {
-          throw new Error('Enter percentages from 0 to 100 and whole-number completed counts within the course totals.');
+        if (controls.some(item => [item.average, item.completion].some(el => el && !el.disabled && !el.validity.valid))) {
+          throw new Error('Enter exam marks from 0 to 75, category percentages from 0 to 100, and whole-number completed counts within the course totals.');
         }
-        const result = calculate(rows, Number(select.value));
+        const result = calculate(rows);
         error.textContent = '';
-        current.textContent = result.current === null ? 'Current grade: no completed work entered.' :
-          'Current grade on completed work: ' + fmt(result.current) + ' (' + letter(result.current, policy) + '). Completed course weight: ' + fmt(result.completed) + '.';
-        projection.textContent = result.projected === null ? 'Projected final grade: enter assumed scores for all remaining work.' :
-          'Projected final grade: ' + fmt(result.projected) + ' (' + letter(result.projected, policy) + ').';
-        const messages = {
-          secured: 'This target is already secured by the completed scores, even with zero on remaining work.',
-          'met-with-fixed': 'Your fixed future assumptions meet this target, even with zero on other remaining work. This depends on achieving those assumed scores.',
-          'no-adjustable': result.remaining <= EPS ? 'All work is completed; this target was not reached.' : 'The fixed assumptions do not reach this target. Uncheck a remaining component or increase its assumed score.',
-          impossible: 'This target would require more than 100% on the remaining adjustable work. Change the target or fixed assumptions.',
-          required: 'Required average on remaining adjustable work: ' + (result.required === null ? '' : fmt(Math.min(100, result.required))) +
-            '. This covers ' + fmt(result.adjustable) + ' of the course and assumes any fixed future scores are achieved.'
-        };
-        targetResult.textContent = messages[result.targetState];
-        timer = setTimeout(() => { announcement.textContent = [current.textContent, projection.textContent, targetResult.textContent].join(' '); }, 400);
+        current.textContent = result.completed === null ? 'Enter all required scores to see your grade estimate.' : result.current === null ? 'No completed work entered.' :
+          (result.completed >= 100 - EPS ? 'Overall grade estimate: ' : 'Current grade on completed work: ') + fmt(result.current) + ' (' + letter(result.current, policy) + ').' + (result.completed < 100 - EPS ? ' Unfinished work is excluded.' : '');
+        timer = setTimeout(() => { announcement.textContent = current.textContent; }, 400);
       } catch (problem) {
         error.textContent = problem.message;
         current.textContent = 'Current grade: resolve the input errors to calculate.';
-        projection.textContent = 'Projected final grade: unavailable until inputs are valid.';
-        targetResult.textContent = 'Resolve the input errors to calculate your target.';
         announcement.textContent = '';
       }
     }
