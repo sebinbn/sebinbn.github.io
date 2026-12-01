@@ -8,7 +8,16 @@ function checkGrades(api, policyText) {
   assert(api.examPercentage(0) === 0, 'Zero exam marks');
   assert(api.examPercentage(null) === null, 'Blank remains missing');
   for (const marks of [-1, 75.01, NaN]) { let failed=false; try { api.examPercentage(marks); } catch (_) {failed=true;} assert(failed,'Invalid exam marks'); }
+  assert(api.evaluationBonus(89.8, false) === 89.8, 'Unchecked leaves grade unchanged');
+  assert(api.evaluationBonus(89.8, true) === 90.3, 'Bonus adds percentage points');
+  assert(api.evaluationBonus(99.8, true) === 100, 'Bonus capped at 100');
+  assert(api.evaluationBonus(100, true) === 100, 'Maximum remains 100');
+  assert(api.evaluationBonus(null, true) === null, 'Bonus cannot create a missing grade');
+  const partial = api.calculate([{weight:100,completion:50,average:80}]);
+  assert(api.evaluationBonus(partial.current,true) === 80.5, 'Bonus applies after normalization');
   const p = api.parsePolicy(policyText);
+  const boundary = p.cutoffs[0].minimum;
+  assert(api.letter(api.evaluationBonus(boundary - 0.2, true),p) === p.cutoffs[0].label, 'Adjusted grade determines letter');
   const convertedRows = [...api.visibleWeights(p).filter(x => x.key !== 'exams').map(x => ({weight:x.weight,completion:100,average:80})), ...p.exams.filter(x => x.weight > 0).map(x => ({weight:x.weight,completion:100,average:api.examPercentage(60)}))];
   assert(Math.abs(api.calculate(convertedRows).current - 80) < 1e-8, 'Course weights applied after exam conversion');
   const rows = [...api.visibleWeights(p).filter(x => x.key !== 'exams'), ...p.exams.filter(x => x.weight > 0)].map(x => ({weight:x.weight, completion:100, average:80}));

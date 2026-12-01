@@ -81,3 +81,5 @@ node scripts/check_arma.mjs
 ```
 
 The check compares simulations, stationarity/invertibility classifications, and sample correlations with independent base-R calculations, and exercises controls and answer visibility using DOM stubs. These stubs do not replace a visual desktop/mobile browser check. Preview with `python3 -m http.server 8000 --directory docs`, then open <http://localhost:8000/apps/graphing-arma-series/>.
+
+Each grade calculator includes a course-specific Access UH evaluation checkbox. Checking it adds 0.5 percentage points after normalizing the grade, including partial-completion estimates, capped at 100%. The adjusted score determines the letter grade. Missing grades remain missing; Reset unchecks the bonus.

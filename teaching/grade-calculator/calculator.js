@@ -108,8 +108,11 @@
     if (!Number.isFinite(marks) || marks < 0 || marks > EXAM_MAX) throw new Error('Enter exam marks from 0 to 75.');
     return marks / EXAM_MAX * 100;
   }
+  function evaluationBonus(score, checked) {
+    return score === null ? null : checked ? Math.min(100, score + 0.5) : score;
+  }
   // Expose pure functions for lightweight checks without a test framework.
-  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examPercentage };
+  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examPercentage, evaluationBonus };
   if (typeof document === 'undefined') return api;
 
   function node(tag, text, parent, className) {
@@ -202,6 +205,14 @@
       }
       controls.push({ ...item, average, completion, counted, progress, exam: false });
     }
+    const bonusLabel = node('label', null, form, 'grade-evaluation');
+    const bonus = node('input', null, bonusLabel);
+    bonus.type = 'checkbox';
+    bonus.defaultChecked = false;
+    bonusLabel.append(document.createTextNode(' Completed course evaluation for ' + policy.course.code + ' in Access UH'));
+    const bonusHelp = node('p', 'Adds 0.5 percentage points to the grade estimate, capped at 100%, including estimates on partially completed work.', form, 'grade-assumption');
+    bonusHelp.id = 'evaluation-bonus-help';
+    bonus.setAttribute('aria-describedby', bonusHelp.id);
     node('h2', 'Your results', form);
     const gradePanel = node('section', null, form, 'grade-result');
     node('h3', 'Grade estimate', gradePanel);
@@ -233,9 +244,10 @@
           throw new Error('Enter exam marks from 0 to 75, category percentages from 0 to 100, and whole-number completed counts within the course totals.');
         }
         const result = calculate(rows);
+        const adjusted = evaluationBonus(result.current, bonus.checked);
         error.textContent = '';
         current.textContent = result.completed === null ? 'Enter all required scores to see your grade estimate.' : result.current === null ? 'No completed work entered.' :
-          (result.completed >= 100 - EPS ? 'Overall grade estimate: ' : 'Current grade on completed work: ') + fmt(result.current) + ' (' + letter(result.current, policy) + ').' + (result.completed < 100 - EPS ? ' Unfinished work is excluded.' : '');
+          (result.completed >= 100 - EPS ? 'Overall grade estimate: ' : 'Current grade on completed work: ') + fmt(adjusted) + ' (' + letter(adjusted, policy) + ').' + (result.completed < 100 - EPS ? ' Unfinished work is excluded.' : '') + (bonus.checked ? ' Course evaluation bonus included (capped at 100%).' : '');
         timer = setTimeout(() => { announcement.textContent = current.textContent; }, 400);
       } catch (problem) {
         error.textContent = problem.message;
