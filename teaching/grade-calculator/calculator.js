@@ -75,8 +75,11 @@
     }
     return { course, weights, exams, counts, cutoffs };
   }
+  function roundedScore(score) {
+    return score === null ? null : Math.ceil(score);
+  }
   function letter(score, policy) {
-    return policy.cutoffs.find(item => score >= item.minimum).label;
+    return policy.cutoffs.find(item => roundedScore(score) >= item.minimum).label;
   }
   function calculate(rows) {
     let earned = 0, completed = 0;
@@ -112,7 +115,7 @@
     return score === null ? null : checked ? Math.min(100, score + 0.5) : score;
   }
   // Expose pure functions for lightweight checks without a test framework.
-  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examPercentage, evaluationBonus };
+  const api = { parsePolicy, letter, calculate, componentLabel, visibleWeights, countCompletion, examPercentage, evaluationBonus, roundedScore };
   if (typeof document === 'undefined') return api;
 
   function node(tag, text, parent, className) {
@@ -163,7 +166,7 @@
     const tables = node('div', null, root, 'grade-policy-tables');
     policyTable(tables, 'Course component weights', ['Component', 'Weight'], visibleWeights(policy).map(item => [componentLabel(item.key, policy), item.weight + '%']));
     policyTable(tables, 'Letter-grade minimums', ['Letter grade', 'Minimum score'], policy.cutoffs.map(item => [item.label, item.minimum + '%']));
-    node('p', 'Enter exam marks out of 75 and other category averages as percentages (0–100). Letter grades use unrounded scores; displayed percentages use two decimal places. This calculator uses weighted averages only, without dropped scores, extra credit, or exam replacement rules.', root);
+    node('p', 'Enter exam marks out of 75 and other category averages as percentages (0–100). The calculated score is rounded upward to the next whole percentage before assigning a letter grade: 76.1% becomes 77%, while 76% stays 76%. Any course evaluation bonus is applied before rounding. Calculated scores are displayed to two decimal places. This calculator uses weighted averages only, without dropped scores, extra credit, or exam replacement rules.', root);
     const form = node('form', null, root);
     form.addEventListener('submit', event => event.preventDefault());
     node('h2', 'Enter your grades', form);
@@ -247,7 +250,7 @@
         const adjusted = evaluationBonus(result.current, bonus.checked);
         error.textContent = '';
         current.textContent = result.completed === null ? 'Enter all required scores to see your grade estimate.' : result.current === null ? 'No completed work entered.' :
-          (result.completed >= 100 - EPS ? 'Overall grade estimate: ' : 'Current grade on completed work: ') + fmt(adjusted) + ' (' + letter(adjusted, policy) + ').' + (result.completed < 100 - EPS ? ' Unfinished work is excluded.' : '') + (bonus.checked ? ' Course evaluation bonus included (capped at 100%).' : '');
+          (result.completed >= 100 - EPS ? 'Overall grade estimate: ' : 'Current grade on completed work: ') + 'Calculated score: ' + fmt(adjusted) + '. Rounded score used for letter grade: ' + roundedScore(adjusted) + '% (' + letter(adjusted, policy) + ').' + (result.completed < 100 - EPS ? ' Unfinished work is excluded.' : '') + (bonus.checked ? ' Course evaluation bonus included (capped at 100%).' : '');
         timer = setTimeout(() => { announcement.textContent = current.textContent; }, 400);
       } catch (problem) {
         error.textContent = problem.message;

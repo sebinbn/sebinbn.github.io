@@ -190,7 +190,9 @@ homework = 8
 quizzes = 9
 
 # Inclusive minimum scores, highest to lowest; include a minimum of 0.
-# Results are compared without rounding. Display uses two decimal places.
+# After any evaluation bonus (capped at 100%), round UP to a whole percent
+# before assigning the letter grade: 76.1 becomes 77; 76 stays 76.
+# The calculated score is displayed to two decimal places.
 [grade_cutoffs]
 A = 92
 A- = 90
@@ -206,7 +208,7 @@ D- = 55
 F = 0
 
 # Special grading rules are not yet supported. Do not enable this policy
-# if it requires dropped scores, replacement exams, rounding, extra credit,
+# if it requires dropped scores, replacement exams, other rounding rules, extra credit,
 # minimum-exam requirements, or other rules this calculator cannot represent.
 </span></div>
 <script src="../../grade-calculator/calculator.js" defer=""></script>

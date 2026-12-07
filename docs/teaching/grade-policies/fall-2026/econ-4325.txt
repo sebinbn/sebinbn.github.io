@@ -29,13 +29,15 @@ homework = 6
 quizzes = 6
 
 # Inclusive minimum scores, highest to lowest; include a minimum of 0.
-# Results are compared without rounding. Display uses two decimal places.
+# After any evaluation bonus (capped at 100%), round UP to a whole percent
+# before assigning the letter grade: 76.1 becomes 77; 76 stays 76.
+# The calculated score is displayed to two decimal places.
 [grade_cutoffs]
 A = 90
 A- = 87
 B+ = 84
 B = 80
-B- = 76
+B- = 75
 C+ = 73
 C = 70
 C- = 66
@@ -45,5 +47,5 @@ D- = 50
 F = 0
 
 # Special grading rules are not yet supported. Do not enable this policy
-# if it requires dropped scores, replacement exams, rounding, extra credit,
+# if it requires dropped scores, replacement exams, other rounding rules, extra credit,
 # minimum-exam requirements, or other rules this calculator cannot represent.

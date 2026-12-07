@@ -15,7 +15,17 @@ function checkGrades(api, policyText) {
   assert(api.evaluationBonus(null, true) === null, 'Bonus cannot create a missing grade');
   const partial = api.calculate([{weight:100,completion:50,average:80}]);
   assert(api.evaluationBonus(partial.current,true) === 80.5, 'Bonus applies after normalization');
+  assert(api.roundedScore(76.1) === 77, 'Fractional score rounds upward');
+  assert(api.roundedScore(76) === 76, 'Integer unchanged');
+  assert(api.roundedScore(0) === 0 && api.roundedScore(100) === 100, 'Endpoints unchanged');
+  assert(api.roundedScore(null) === null, 'Missing score remains missing');
+  assert(api.roundedScore(76.001) === 77, 'Round original value, not displayed decimals');
+  assert(api.roundedScore(api.evaluationBonus(76.8,true)) === 78, 'Bonus before rounding');
+  assert(api.roundedScore(api.evaluationBonus(99.8,true)) === 100, 'Cap before rounding');
+  assert(api.roundedScore(api.calculate([{weight:100,completion:50,average:76.1}]).current) === 77, 'Partial completion rounds upward');
   const p = api.parsePolicy(policyText);
+  const top = p.cutoffs[0];
+  assert(api.letter(top.minimum - 0.9,p) === top.label, 'Rounding changes letter grade at boundary');
   const boundary = p.cutoffs[0].minimum;
   assert(api.letter(api.evaluationBonus(boundary - 0.2, true),p) === p.cutoffs[0].label, 'Adjusted grade determines letter');
   const convertedRows = [...api.visibleWeights(p).filter(x => x.key !== 'exams').map(x => ({weight:x.weight,completion:100,average:80})), ...p.exams.filter(x => x.weight > 0).map(x => ({weight:x.weight,completion:100,average:api.examPercentage(60)}))];
